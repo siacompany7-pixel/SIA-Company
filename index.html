@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIA COMPANY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-blue: #00a8e8;
+            --dark-blue: #007ea7;
+            --light-bg: #f0faff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
+        body { background-color: var(--light-bg); color: #333; line-height: 1.6; }
+
+        /* زر تبديل اللغة */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 2000;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header { background: #fff; padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-around; align-items: center; max-width: 1200px; margin: auto; }
+        .logo { color: var(--main-blue); font-weight: bold; font-size: 1.5rem; }
+
+        .hero { height: 60vh; background: linear-gradient(rgba(0, 168, 232, 0.7), rgba(0, 126, 167, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 0 20px; margin-top: 60px; }
+        
+        section { padding: 80px 20px; max-width: 1100px; margin: auto; }
+        .services-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .service-box { background: #fff; padding: 30px; border-radius: 15px; border-top: 5px solid var(--main-blue); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* التحكم في إظهار وإخفاء اللغات */
+        [lang="en"] { display: none; }
+        
+        /* حالة اللغة الإنجليزية */
+        .en-mode [lang="ar"] { display: none; }
+        .en-mode [lang="en"] { display: block; }
+        .en-mode { direction: ltr; }
+
+        .info-section { background: var(--main-blue); color: #fff; text-align: center; padding: 40px; border-radius: 20px; }
+        footer { background: #222; color: #fff; text-align: center; padding: 20px 0; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <button class="lang-switch" onclick="toggleLanguage()">English / عربي</button>
+
+    <header>
+        <nav>
+            <div class="logo">SIA COMPANY</div>
+            <div class="nav-links">
+                <span lang="ar">شركة سيدي بشر للخدمات</span>
+                <span lang="en">Sidi Bashar Services Co.</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 lang="ar">SIA COMPANY</h1>
+        <h1 lang="en">SIA COMPANY</h1>
+        <p lang="ar">تحت إدارة أ/ مصطفى أحمد</p>
+        <p lang="en">Managed by Mr. Mostafa Ahmed</p>
+    </section>
+
+    <section id="cleaning">
+        <h2 style="text-align:center; margin-bottom:30px;">
+            <span lang="ar">خدمات النظافة</span>
+            <span lang="en">Cleaning Services</span>
+        </h2>
+        <div class="services-container">
+            <div class="service-box">
+                <h3 lang="ar">تنظيف المنازل</h3>
+                <h3 lang="en">House Cleaning</h3>
+                <p lang="ar">خدمة تنظيف وتعقيم شاملة للمنازل.</p>
+                <p lang="en">Comprehensive cleaning and sterilization service.</p>
+            </div>
+            <div class="service-box">
+                <h3 lang="ar">تنظيف المولات</h3>
+                <h3 lang="en">Mall & Market Cleaning</h3>
+                <p lang="ar">تنظيف المساحات التجارية الكبيرة والمحلات.</p>
+                <p lang="en">Cleaning for large commercial spaces and shops.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" style="background: #eef9ff; max-width: 100%;">
+        <div style="max-width: 1100px; margin: auto;">
+            <h2 style="text-align:center; margin-bottom:30px;">
+                <span lang="ar">الخدمات الرقمية والدعاية</span>
+                <span lang="en">Digital & Ads Services</span>
+            </h2>
+            <div class="services-container">
+                <div class="service-box">
+                    <h3 lang="ar">المواقع والمونتاج</h3>
+                    <h3 lang="en">Websites & Montage</h3>
+                    <p lang="ar">تأسيس مواقع إلكترونية ومونتاج فيديو احترافي.</p>
+                    <p lang="en">Establishing websites and professional video editing.</p>
+                </div>
+                <div class="service-box">
+                    <h3 lang="ar">الدعاية والترويج</h3>
+                    <h3 lang="en">Advertising & Promotion</h3>
+                    <p lang="ar">حملات سوشيال ميديا ومكتب كاستينج.</p>
+                    <p lang="en">Social media campaigns and casting office.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trips">
+        <div class="service-box" style="text-align:center;">
+            <h2 lang="ar">قسم الرحلات</h2>
+            <h2 lang="en">Trips Department</h2>
+            <p lang="ar">تنظيم أفضل الرحلات الترفيهية والخدمية.</p>
+            <p lang="en">Organizing the best leisure and service trips.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="info-section">
+            <h2 lang="ar">معلومات التواصل</h2>
+            <h2 lang="en">Contact Information</h2>
+            <p lang="ar">📍 المنطقة: سيدي بشر</p>
+            <p lang="en">📍 Area: Sayidi Bashar</p>
+            <p>📞 01288257578</p>
+            <p>👤 Mr. Mostafa Ahmed</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SIA COMPANY - <span lang="ar">جميع الحقوق محفوظة</span><span lang="en">All Rights Reserved</span></p>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const htmlTag = document.getElementById('html-tag');
+            if (htmlTag.dir === 'rtl') {
+                htmlTag.dir = 'ltr';
+                htmlTag.classList.add('en-mode');
+            } else {
+                htmlTag.dir = 'rtl';
+                htmlTag.classList.remove('en-mode');
+            }
+        }
+    </script>
+</body>
+</html>
